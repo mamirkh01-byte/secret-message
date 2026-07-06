@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Message</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffe6f0,#fff8e7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    width:320px;
+    text-align:center;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:18px;
+    text-align:center;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin:15px 0;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#ff5fa2;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff3f8a;
+}
+
+#message{
+    display:none;
+    font-size:20px;
+    color:#444;
+    margin-top:20px;
+}
+
+#error{
+    color:red;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>🔒 Enter PIN</h2>
+
+<input type="password" id="pin" maxlength="4" placeholder="4-digit PIN">
+
+<br>
+
+<button onclick="checkPin()">Unlock</button>
+
+<p id="error"></p>
+
+<div id="message">
+🌸💐<br><br>
+<b>Your bouquet is being carefully arranged right now.</b><br><br>
+We'll share an update with you very soon 😊
+</div>
+
+</div>
+
+<script>
+function checkPin(){
+    const pin = document.getElementById("pin").value;
+
+    if(pin === "1111"){
+        document.getElementById("message").style.display="block";
+        document.getElementById("error").innerHTML="";
+    }else{
+        document.getElementById("error").innerHTML="❌ Incorrect PIN";
+        document.getElementById("message").style.display="none";
+    }
+}
+</script>
+
+</body>
+</html>
